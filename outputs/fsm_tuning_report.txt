@@ -1,0 +1,30 @@
+TEVEL FSM Per-State Tuning v3 -- Before / After Report
+Dual-axis FSM: X gains optimised | Y gains locked (ki_y=0.55 physics-derived)
+================================================================================
+Scenario                       eX-pk [cm]      eX-fin [cm]      eY-fin [cm]           Pass
+                                  Bef    Aft      Bef     Aft      Bef     Aft    Bef   Aft
+--------------------------------------------------------------------------------
+1 Baseline (No FSM)              2.07  2.05v     2.00   2.00v     0.00   0.00=   PASS  PASS
+2 FSM Nominal                    2.22  2.05v     2.02   2.00v     0.05   0.05=   PASS  PASS
+3 FSM + Wind X                  41.56 41.62^     2.10   1.91v     0.05   0.05=   PASS  PASS
+4 FSM + Wind Y                   2.22  2.02v     2.00   2.00v    -0.57  -0.57=   PASS  PASS
+5 FSM + Wind XY                 41.34 41.84^     2.05   1.90v    -0.01  -0.01=   PASS  PASS
+6 FSM + Torque                  41.49 41.42v     1.95   1.89v     0.05   0.05=   PASS  PASS
+7 FSM + Noise+Sat                2.22  2.02v     2.00   1.98v     0.05   0.05=   PASS  PASS
+8 Mode A: Misalignment           1.13  1.06v     1.03   1.00v     0.05   0.05=   PASS  PASS
+9 Mode B: Arm Mass               2.19  2.03v     2.02   2.00v     0.03   0.03=   PASS  PASS
+10 Discrete-Time                 2.17  2.03v     2.06   1.97v    -0.13  -0.13=   PASS  PASS
+11 Discrete + Wind XY           41.96 41.95v     2.09   1.91v    -0.69  -0.69=   PASS  PASS
+--------------------------------------------------------------------------------
+PASS rate:  Before 11/11   After 11/11
+
+Optimised X-FSM gains (Y locked):
+  APPROACH_FAST         kp_x=0.9130 (was 0.89)  kd_x=0.7438 (was 0.79)  ki_x=0.0000 (was 0.00)
+  APPROACH_SLOW         kp_x=0.5136 (was 0.46)  kd_x=0.5012 (was 0.53)  ki_x=0.0194 (was 0.02)
+  TRANSITION_HOLD       kp_x=0.3872 (was 0.36)  kd_x=0.7142 (was 0.73)  ki_x=0.0599 (was 0.06)
+  HOLD_NEAR_FRUIT       kp_x=0.2814 (was 0.27)  kd_x=0.5286 (was 0.60)  ki_x=0.1667 (was 0.16)
+  ABORT_RETREAT         kp_x=0.4997 (was 0.47)  kd_x=0.7204 (was 0.79)  ki_x=0.0000 (was 0.00)
+
+Locked Y-FSM gains (physics-derived, NOT optimised):
+  Y_ALIGN  kp_y=0.70  kd_y=0.80  ki_y=0.55
+  Y_HOLD   kp_y=0.30  kd_y=0.70  ki_y=0.20

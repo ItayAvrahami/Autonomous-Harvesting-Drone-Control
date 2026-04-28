@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?><p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <p:cSld>
+    <p:spTree>
+      <p:nvGrpSpPr>
+        <p:cNvPr id="1" name=""/>
+        <p:cNvGrpSpPr/>
+        <p:nvPr/>
+      </p:nvGrpSpPr>
+      <p:grpSpPr/>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="2" name="Title 1"/>
+          <p:cNvSpPr>
+            <a:spLocks noGrp="1"/>
+          </p:cNvSpPr>
+          <p:nvPr>
+            <p:ph type="title"/>
+          </p:nvPr>
+        </p:nvSpPr>
+        <p:spPr/>
+        <p:txBody>
+          <a:bodyPr/>
+          <a:lstStyle/>
+          <a:p>
+            <a:r>
+              <a:rPr lang="en-US" b="1"/>
+              <a:t>Motor-Lag Robustness Analysis (Analytical Extension)</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="3" name="TextBox 2"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="457200" y="1097280"/>
+            <a:ext cx="5200000" cy="5303520"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1800" b="1"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" sz="1800" b="1"/>
+              <a:t>Nominal inner loop (ideal actuator)</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1600"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" sz="1600"/>
+              <a:t xml:space="preserve">  Phase margin: 81.02 deg</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1600"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" sz="1600"/>
+              <a:t xml:space="preserve">  Gain margin: infinity (no phase crossover)</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1600"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" sz="1600"/>
+              <a:t xml:space="preserve">  Crossover freq: 25.31 rad/s</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1800" b="1"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" sz="1800" b="1"/>
+              <a:t>With first-order motor lag (tau_m = 33 ms)</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1600"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" sz="1600"/>
+              <a:t xml:space="preserve">  Phase margin: 46.71 deg (analytical)</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1600"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" sz="1600"/>
+              <a:t xml:space="preserve">  Gain margin: infinity (phase stays above -180 deg)</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1600"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" sz="1600"/>
+              <a:t xml:space="preserve">  PM reduction: ~34 deg due to lag</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1800" b="1"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" sz="1800" b="1"/>
+              <a:t>Why GM stays infinite</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1600"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" sz="1600"/>
+              <a:t xml:space="preserve">  PD zero at s=-4 partially offsets lag phase loss</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1600"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" sz="1600"/>
+              <a:t xml:space="preserve">  Phase approaches -180 deg only asymptotically</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1600"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" sz="1600"/>
+              <a:t xml:space="preserve">  No phase crossover =&gt; gain margin remains infinite</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1800" b="1"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" sz="1800" b="1"/>
+              <a:t>Important caveat</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1600"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" sz="1600"/>
+              <a:t xml:space="preserve">  RK4 simulation uses ideal actuator (no lag in loop)</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1600"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" sz="1600"/>
+              <a:t xml:space="preserve">  Motor-lag result is analytical extension only</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1600"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" sz="1600"/>
+              <a:t xml:space="preserve">  46.71 deg &gt; 45 deg floor: tight but defensible</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1600"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" sz="1600"/>
+              <a:t xml:space="preserve">  Hardware validation required before deployment</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+    </p:spTree>
+  </p:cSld>
+  <p:clrMapOvr>
+    <a:masterClrMapping/>
+  </p:clrMapOvr>
+</p:sld>

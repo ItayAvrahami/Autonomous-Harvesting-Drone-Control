@@ -1,0 +1,159 @@
+{
+  "_note": "Snapshot of PhysParams + per-FSM GainSet as of baseline creation.",
+  "timestamp": "2026-04-14T12:06:16",
+  "PhysParams": {
+    "m": 2.0,
+    "g": 9.81,
+    "I": 0.125,
+    "L": 0.5,
+    "x_fruit": 1.0,
+    "y_fruit": 0.3,
+    "d_safe": 0.02,
+    "e_safe_band": 0.04,
+    "kp_theta": 8.0,
+    "kd_theta": 2.5,
+    "kp_x": 0.8,
+    "kd_x": 0.9,
+    "kp_phi": 8.0,
+    "kd_phi": 2.5,
+    "kp_y": 0.8,
+    "kd_y": 0.9,
+    "tau_max": 1.4,
+    "theta_ref_max": 0.25,
+    "phi_ref_max": 0.25,
+    "d_slow_enter": 0.3,
+    "d_hold_enter": 0.08,
+    "T_dwell": 0.5,
+    "dt": 0.001,
+    "T_sim": 18.0,
+    "Ts": 0.02,
+    "quant_x": 0.001,
+    "quant_theta": 0.001
+  },
+  "FSM_GainSets": {
+    "APPROACH_FAST": {
+      "kp_x": 0.8,
+      "kd_x": 0.9,
+      "kp_theta": 8.0,
+      "kd_theta": 2.5,
+      "kp_y": 0.8,
+      "kd_y": 0.9,
+      "kp_phi": 8.0,
+      "kd_phi": 2.5
+    },
+    "APPROACH_SLOW": {
+      "kp_x": 0.4,
+      "kd_x": 0.6,
+      "kp_theta": 8.0,
+      "kd_theta": 2.5,
+      "kp_y": 0.4,
+      "kd_y": 0.6,
+      "kp_phi": 8.0,
+      "kd_phi": 2.5
+    },
+    "TRANSITION_HOLD": {
+      "kp_x": 0.3,
+      "kd_x": 0.8,
+      "kp_theta": 8.0,
+      "kd_theta": 2.5,
+      "kp_y": 0.3,
+      "kd_y": 0.8,
+      "kp_phi": 8.0,
+      "kd_phi": 2.5
+    },
+    "HOLD_NEAR_FRUIT": {
+      "kp_x": 0.25,
+      "kd_x": 0.7,
+      "kp_theta": 8.0,
+      "kd_theta": 2.5,
+      "kp_y": 0.25,
+      "kd_y": 0.7,
+      "kp_phi": 8.0,
+      "kd_phi": 2.5
+    },
+    "ABORT_RETREAT": {
+      "kp_x": 0.6,
+      "kd_x": 0.8,
+      "kp_theta": 8.0,
+      "kd_theta": 2.5,
+      "kp_y": 0.6,
+      "kd_y": 0.8,
+      "kp_phi": 8.0,
+      "kd_phi": 2.5
+    }
+  },
+  "scenario_results_summary": [
+    {
+      "scenario": "1 Baseline (No FSM)",
+      "peak_e_tip_cm": 2.68,
+      "final_e_tip_cm": 2.0,
+      "time_out_safe_s": 0.0,
+      "sat_ratio_pct": 0.12,
+      "no_crossing_ok": true
+    },
+    {
+      "scenario": "2 FSM Nominal",
+      "peak_e_tip_cm": 4.253,
+      "final_e_tip_cm": 2.0243,
+      "time_out_safe_s": 0.436,
+      "sat_ratio_pct": 0.12,
+      "no_crossing_ok": true
+    },
+    {
+      "scenario": "3 FSM + Wind",
+      "peak_e_tip_cm": 25.005,
+      "final_e_tip_cm": 2.6696,
+      "time_out_safe_s": 8.008,
+      "sat_ratio_pct": 0.13,
+      "no_crossing_ok": false
+    },
+    {
+      "scenario": "4 FSM + Torque",
+      "peak_e_tip_cm": 25.034,
+      "final_e_tip_cm": 2.5626,
+      "time_out_safe_s": 7.888,
+      "sat_ratio_pct": 0.19,
+      "no_crossing_ok": false
+    },
+    {
+      "scenario": "5 FSM + Noise+Sat",
+      "peak_e_tip_cm": 4.243,
+      "final_e_tip_cm": 2.0357,
+      "time_out_safe_s": 0.43,
+      "sat_ratio_pct": 0.12,
+      "no_crossing_ok": true
+    },
+    {
+      "scenario": "6 Mode A: Misalignment",
+      "peak_e_tip_cm": 4.261,
+      "final_e_tip_cm": 2.0245,
+      "time_out_safe_s": 0.466,
+      "sat_ratio_pct": 0.12,
+      "no_crossing_ok": true
+    },
+    {
+      "scenario": "7 Mode B: Arm Mass",
+      "peak_e_tip_cm": 4.298,
+      "final_e_tip_cm": 2.0251,
+      "time_out_safe_s": 0.636,
+      "sat_ratio_pct": 0.17,
+      "no_crossing_ok": true
+    },
+    {
+      "scenario": "8 Discrete-Time",
+      "peak_e_tip_cm": 4.267,
+      "final_e_tip_cm": 2.042,
+      "time_out_safe_s": 0.376,
+      "sat_ratio_pct": 0.44,
+      "no_crossing_ok": true
+    },
+    {
+      "scenario": "9 Discrete + Wind",
+      "peak_e_tip_cm": 25.1,
+      "final_e_tip_cm": 2.6819,
+      "time_out_safe_s": 8.096,
+      "sat_ratio_pct": 0.44,
+      "no_crossing_ok": false
+    }
+  ]
+}

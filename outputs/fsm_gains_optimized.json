@@ -1,0 +1,59 @@
+{
+  "X_FSM_optimised": {
+    "APPROACH_FAST": {
+      "kp_x": 0.91299,
+      "kd_x": 0.74383,
+      "ki_x": 1e-05,
+      "_baseline_kp_x": 0.886,
+      "_baseline_kd_x": 0.79,
+      "_baseline_ki_x": 0.0
+    },
+    "APPROACH_SLOW": {
+      "kp_x": 0.5136,
+      "kd_x": 0.50119,
+      "ki_x": 0.01942,
+      "_baseline_kp_x": 0.462,
+      "_baseline_kd_x": 0.53,
+      "_baseline_ki_x": 0.02
+    },
+    "TRANSITION_HOLD": {
+      "kp_x": 0.38719,
+      "kd_x": 0.71424,
+      "ki_x": 0.05986,
+      "_baseline_kp_x": 0.358,
+      "_baseline_kd_x": 0.735,
+      "_baseline_ki_x": 0.058
+    },
+    "HOLD_NEAR_FRUIT": {
+      "kp_x": 0.28138,
+      "kd_x": 0.5286,
+      "ki_x": 0.16672,
+      "_baseline_kp_x": 0.266,
+      "_baseline_kd_x": 0.596,
+      "_baseline_ki_x": 0.163
+    },
+    "ABORT_RETREAT": {
+      "kp_x": 2.0,
+      "kd_x": 2.0,
+      "ki_x": 0.0,
+      "_baseline_kp_x": 2.0,
+      "_baseline_kd_x": 2.0,
+      "_baseline_ki_x": 0.0,
+      "_note": "SAFETY-CRITICAL: NOT auto-tuned. Hard-coded 2.0/2.0 in tevel_extended_sim.py for maximum emergency retreat authority. The Nelder-Mead optimizer explored this state (previous stale values: kp=0.499, kd=0.720) but its output is deliberately overridden. Do NOT apply optimizer output to ABORT_RETREAT."
+    }
+  },
+  "Y_FSM_locked_physics_derived": {
+    "Y_ALIGN": {
+      "kp_y": 0.7,
+      "kd_y": 0.8,
+      "ki_y": 0.55,
+      "_note": "physics-derived from 2N wind rejection; ki_y=0.55 >= ki_min=0.41"
+    },
+    "Y_HOLD": {
+      "kp_y": 0.3,
+      "kd_y": 0.7,
+      "ki_y": 0.2,
+      "_note": "gentle hold state — ki_y=0.20 intentionally below ki_min; Y_ALIGN handles initial wind capture and integral build-up"
+    }
+  }
+}

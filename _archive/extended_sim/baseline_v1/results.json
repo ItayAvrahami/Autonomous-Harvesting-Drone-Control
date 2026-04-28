@@ -1,0 +1,74 @@
+[
+  {
+    "scenario": "1 Baseline (No FSM)",
+    "peak_e_tip_cm": 2.68,
+    "final_e_tip_cm": 2.0,
+    "time_out_safe_s": 0.0,
+    "sat_ratio_pct": 0.12,
+    "no_crossing_ok": true
+  },
+  {
+    "scenario": "2 FSM Nominal",
+    "peak_e_tip_cm": 4.253,
+    "final_e_tip_cm": 2.0243,
+    "time_out_safe_s": 0.436,
+    "sat_ratio_pct": 0.12,
+    "no_crossing_ok": true
+  },
+  {
+    "scenario": "3 FSM + Wind",
+    "peak_e_tip_cm": 25.005,
+    "final_e_tip_cm": 2.6696,
+    "time_out_safe_s": 8.008,
+    "sat_ratio_pct": 0.13,
+    "no_crossing_ok": false
+  },
+  {
+    "scenario": "4 FSM + Torque",
+    "peak_e_tip_cm": 25.034,
+    "final_e_tip_cm": 2.5626,
+    "time_out_safe_s": 7.888,
+    "sat_ratio_pct": 0.19,
+    "no_crossing_ok": false
+  },
+  {
+    "scenario": "5 FSM + Noise+Sat",
+    "peak_e_tip_cm": 4.243,
+    "final_e_tip_cm": 2.0357,
+    "time_out_safe_s": 0.43,
+    "sat_ratio_pct": 0.12,
+    "no_crossing_ok": true
+  },
+  {
+    "scenario": "6 Mode A: Misalignment",
+    "peak_e_tip_cm": 4.261,
+    "final_e_tip_cm": 2.0245,
+    "time_out_safe_s": 0.466,
+    "sat_ratio_pct": 0.12,
+    "no_crossing_ok": true
+  },
+  {
+    "scenario": "7 Mode B: Arm Mass",
+    "peak_e_tip_cm": 4.298,
+    "final_e_tip_cm": 2.0251,
+    "time_out_safe_s": 0.636,
+    "sat_ratio_pct": 0.17,
+    "no_crossing_ok": true
+  },
+  {
+    "scenario": "8 Discrete-Time",
+    "peak_e_tip_cm": 4.267,
+    "final_e_tip_cm": 2.042,
+    "time_out_safe_s": 0.376,
+    "sat_ratio_pct": 0.44,
+    "no_crossing_ok": true
+  },
+  {
+    "scenario": "9 Discrete + Wind",
+    "peak_e_tip_cm": 25.1,
+    "final_e_tip_cm": 2.6819,
+    "time_out_safe_s": 8.096,
+    "sat_ratio_pct": 0.44,
+    "no_crossing_ok": false
+  }
+]

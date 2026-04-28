@@ -1,0 +1,12 @@
+scenario,peak_e_tip_cm,final_e_tip_cm,peak_e_y_tip_cm,final_e_y_tip_cm,y_align_ok,time_out_safe_s,sat_ratio_pct,no_crossing_ok,passed
+1 Baseline (No FSM),2.508,2.0016,0.373,0.0012,True,6.309,0.12,True,True
+2 FSM Nominal,2.441,2.0427,0.704,0.0534,True,4.87,0.12,True,True
+3 FSM + Wind X,23.231,2.0534,0.704,0.0534,True,11.602,0.12,False,False
+4 FSM + Wind Y,2.441,2.0123,13.673,-0.5703,True,7.488,0.12,True,True
+5 FSM + Wind XY,22.083,1.9468,10.388,-0.0141,True,10.729,0.12,False,False
+6 FSM + Torque,22.072,1.9587,0.704,0.0534,True,10.543,0.12,False,False
+7 FSM + Noise+Sat,2.439,2.0198,0.704,0.0534,True,4.13,0.12,True,True
+8 Mode A: Misalignment,1.859,1.1383,0.704,0.0534,True,0.0,0.12,True,True
+9 Mode B: Arm Mass,2.41,2.0221,0.576,0.0331,True,4.252,0.17,True,True
+10 Discrete-Time,2.434,2.065,1.588,-0.1344,True,4.677,0.44,True,True
+11 Discrete + Wind XY,23.313,2.0445,14.226,-0.6908,True,11.6,0.44,False,False

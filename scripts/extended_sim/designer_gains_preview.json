@@ -1,0 +1,61 @@
+{
+  "x_gains": {
+    "APPROACH_FAST": {
+      "kp_x": 0.886,
+      "kd_x": 0.79,
+      "kp_theta": 12.5,
+      "kd_theta": 3.125,
+      "kp_phi": 12.5,
+      "kd_phi": 3.125,
+      "ki_x": 0.0
+    },
+    "APPROACH_SLOW": {
+      "kp_x": 0.462,
+      "kd_x": 0.53,
+      "kp_theta": 12.5,
+      "kd_theta": 3.125,
+      "kp_phi": 12.5,
+      "kd_phi": 3.125,
+      "ki_x": 0.02
+    },
+    "TRANSITION_HOLD": {
+      "kp_x": 0.358,
+      "kd_x": 0.735,
+      "kp_theta": 12.5,
+      "kd_theta": 3.125,
+      "kp_phi": 12.5,
+      "kd_phi": 3.125,
+      "ki_x": 0.058
+    },
+    "HOLD_NEAR_FRUIT": {
+      "kp_x": 0.266,
+      "kd_x": 0.596,
+      "kp_theta": 12.5,
+      "kd_theta": 3.125,
+      "kp_phi": 12.5,
+      "kd_phi": 3.125,
+      "ki_x": 0.163
+    },
+    "ABORT_RETREAT": {
+      "kp_x": 2.0,
+      "kd_x": 2.0,
+      "kp_theta": 12.5,
+      "kd_theta": 3.125,
+      "kp_phi": 12.5,
+      "kd_phi": 3.125,
+      "ki_x": 0.0
+    }
+  },
+  "y_gains": {
+    "Y_ALIGN": {
+      "kp_y": 0.7,
+      "kd_y": 0.8,
+      "ki_y": 0.55
+    },
+    "Y_HOLD": {
+      "kp_y": 0.3,
+      "kd_y": 0.7,
+      "ki_y": 0.2
+    }
+  }
+}

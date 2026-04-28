@@ -1,0 +1,1479 @@
+
+
+===== PAGE 1 =====
+
+Teppo Luukkonen
+Modelling and control of quadcopter
+School of Science
+Mat-2.4108
+Independent research project in applied mathematics
+Espoo, August 22, 2011
+A
+?
+Aalto University
+School of Science
+This document can be stored and made available to the public on the op en internet
+pages of Aalto University. All other rights are reserved.
+
+===== PAGE 2 =====
+
+ii
+Contents
+Contents ii
+1 Introduction 1
+2 Mathematical model of quadcopter 2
+2.1 Newton-Euler equations . . . . . . . . . . . . . . . . . . . . . . . . . 4
+2.2 Euler-Lagrange equations . . . . . . . . . . . . . . . . . . . . . . . . . 5
+2.3 Aerodynamical eﬀects . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+3 Simulation 7
+4 Stabilisation of quadcopter 10
+5 Trajectory control 13
+5.1 Heuristic method for trajectory generation . . . . . . . . . . . . . . . 14
+5.2 Integrated PD controller . . . . . . . . . . . . . . . . . . . . . . . . . 18
+6 Conclusion 21
+References 23
+
+===== PAGE 3 =====
+
+1 Introduction
+Quadcopter, also known as quadrotor, is a helicopter with four rot ors. The rotors
+are directed upwards and they are placed in a square formation with equal distance
+from the center of mass of the quadcopter. The quadcopter is co ntrolled by adjusting
+the angular velocities of the rotors which are spun by electric motor s. Quadcopter
+is a typical design for small unmanned aerial vehicles (UA V) because of the simple
+structure. Quadcopters are used in surveillance, search and res cue, construction
+inspections and several other applications.
+Quadcopter has received considerable attention from researche rs as the complex
+phenomena of the quadcopter has generated several areas of in terest. The basic
+dynamical model of the quadcopter is the starting point for all of t he studies but
+more complex aerodynamic properties has been introduced as well [1 , 2]. Diﬀerent
+control methods has been researched, including PID controllers [3 , 4, 5, 6], back-
+stepping control [7, 8], nonlinear H∞ control [9], LQR controllers [6], and nonlinear
+controllers with nested saturations [10, 11]. Control methods req uire accurate infor-
+mation from the position and attitude measurements performed wit h a gyroscope,
+an accelerometer, and other measuring devices, such as GPS, and sonar and laser
+sensors [12, 13].
+The purpose of this paper is to present the basics of quadcopter m odelling and
+control as to form a basis for further research and development in the area. This
+is pursued with two aims. The ﬁrst aim is to study the mathematical mo del of the
+quadcopter dynamics. The second aim is to develop proper methods for stabilisation
+and trajectory control of the quadcopter. The challenge in cont rolling a quadcopter
+is that the quadcopter has six degrees of freedom but there are o nly four control
+inputs.
+This paper presents the diﬀerential equations of the quadcopter dynamics. They are
+derived from both the Newton-Euler equations and the Euler-Lagr ange equations
+which are both used in the study of quadcopters. The behaviour of the model is
+examined by simulating the ﬂight of the quadcopter. Stabilisation of t he quadcopter
+is conducted by utilising a PD controller. The PD controller is a simple con trol
+method which is easy to implement as the control method of the quad copter. A
+simple heuristic method is developed to control the trajectory of t he ﬂight. Then
+a PD controller is integrated into the heuristic method to reduce the eﬀect of the
+ﬂuctuations in quadcopter behaviour caused by random external forces.
+The following section presents the mathematical model of a quadco pter. In the
+third section, the mathematical model is tested by simulating the qu adcopter with
+given control inputs. The fourth section presents a PD controller to stabilise the
+quadcopter. In the ﬁfth section, a heuristic method including a PD c ontroller is
+presented to control the trajectory of quadcopter ﬂight. The last section contains
+the conlusion of the paper.
+
+===== PAGE 4 =====
+
+2
+2 Mathematical model of quadcopter
+The quadcopter structure is presented in Figure 1 including the cor responding an-
+gular velocities, torques and forces created by the four rotors ( numbered from 1 to
+4).
+xy
+z
+φ
+θ
+ψ
+xByB
+zB
+f1
+τM1
+ω1
+f2
+τM2
+ω2
+f3
+τM3
+ω3
+f4
+τM4
+ω4
+Figure 1: The inertial and body frames of a quadcopter
+The absolute linear position of the quadcopter is deﬁned in the inertia l frame x,y,z-
+axes with ξ. The attitude, i.e. the angular position, is deﬁned in the inertial fram e
+with three Euler angles η. Pitch angle θ determines the rotation of the quadcopter
+around the y-axis. Roll angle φ determines the rotation around the x-axis and yaw
+angle ψ around the z-axis. Vector q contains the linear and angular position vectors
+ξ =
+
+
+x
+y
+z
+
+ , η =
+
+
+φ
+θ
+ψ
+
+ , q =
+[
+ξ
+η
+]
+. (1)
+The origin of the body frame is in the center of mass of the quadcopt er. In the body
+frame, the linear velocities are determined by VB and the angular velocities by ν
+VB =
+
+
+vx,B
+vy,B
+vz,B
+
+ , ν =
+
+
+p
+q
+r
+
+ . (2)
+The rotation matrix from the body frame to the inertial frame is
+R =
+
+
+CψCθ CψSθSφ − SψCφ CψSθCφ + SψSφ
+SψCθ SψSθSφ + CψCφ SψSθCφ − CψSφ
+− Sθ CθSφ CθCφ
+
+ , (3)
+in which Sx = sin(x) and Cx = cos(x). The rotation matrix R is orthogonal thus
+R−1 = RT which is the rotation matrix from the inertial frame to the body fram e.
+
+===== PAGE 5 =====
+
+3
+The transformation matrix for angular velocities from the inertial f rame to the body
+frame is Wη, and from the body frame to the inertial frame is W −1
+η , as shown in
+[14],
+˙η = W −1
+η ν,
+ν = Wη ˙η,
+
+
+˙φ
+˙θ
+˙ψ
+
+ =
+
+
+1 SφTθ CφTθ
+0 Cφ − Sφ
+0 Sφ/Cθ Cφ/Cθ
+
+
+
+
+p
+q
+r
+
+ ,
+
+
+p
+q
+r
+
+ =
+
+
+1 0 − Sθ
+0 Cφ CθSφ
+0 − Sφ CθCφ
+
+
+
+
+˙φ
+˙θ
+˙ψ
+
+ ,
+(4)
+in which Tx = tan(x). The matrix Wη is invertible if θ ̸= (2k − 1)φ/2, (k ∈ Z).
+The quadcopter is assumed to have symmetric structure with the f our arms aligned
+with the body x- and y-axes. Thus, the inertia matrix is diagonal mat rix I in which
+Ixx = Iyy
+I =
+
+
+Ixx 0 0
+0 Iyy 0
+0 0 Izz
+
+ . (5)
+The angular velocity of rotor i, denoted with ωi, creates force fi in the direction of
+the rotor axis. The angular velocity and acceleration of the rotor a lso create torque
+τMi around the rotor axis
+fi = k ω2
+i , τ Mi = b ω2
+i + IM ˙ωi, (6)
+in which the lift constant is k, the drag constant is b and the inertia moment of the
+rotor is IM . Usually the eﬀect of ˙ ωi is considered small and thus it is omitted.
+The combined forces of rotors create thrust T in the direction of the body z-axis.
+Torque τB consists of the torques τφ, τθ and τψ in the direction of the corresponding
+body frame angles
+T =
+4∑
+i=1
+fi = k
+4∑
+i=1
+ω2
+i , T B =
+
+
+0
+0
+T
+
+ , (7)
+τB =
+
+
+
+τφ
+τθ
+τψ
+
+
+ =
+
+
+
+
+
+
+l k ( − ω2
+2 + ω2
+4)
+l k ( − ω2
+1 + ω2
+3)
+4∑
+i=1
+τMi
+
+
+
+
+
+
+, (8)
+in which l is the distance between the rotor and the center of mass of the qu ad-
+copter. Thus, the roll movement is acquired by decreasing the 2nd rotor velocity
+and increasing the 4th rotor velocity. Similarly, the pitch movement is acquired by
+decreasing the 1st rotor velocity and increasing the 3th rotor velo city. Yaw move-
+ment is acquired by increasing the the angular velocities of two oppos ite rotors and
+decreasing the velocities of the other two.
+
+===== PAGE 6 =====
+
+4
+2.1 Newton-Euler equations
+The quadcopter is assumed to be rigid body and thus Newton-Euler e quations can
+be used to describe its dynamics. In the body frame, the force req uired for the
+acceleration of mass m ˙VB and the centrifugal force ν × (m VB) are equal to the
+gravity RTG and the total thrust of the rotors TB
+m ˙VB + ν × (m VB) = RTG + TB. (9)
+In the inertial frame, the centrifugal force is nulliﬁed. Thus, only t he gravitational
+force and the magnitude and direction of the thrust are contribut ing in the acceler-
+ation of the quadcopter
+m ¨ξ = G + R TB,
+
+
+¨x
+¨y
+¨z
+
+ = − g
+
+
+0
+0
+1
+
+ + T
+m
+
+
+CψSθCφ + SψSφ
+SψSθCφ − CψSφ
+CθCφ
+
+ .
+(10)
+In the body frame, the angular acceleration of the inertia I ˙ν , the centripetal forces
+ν × (Iν ) and the gyroscopic forces Γ are equal to the external torque τ
+I ˙ν + ν × (Iν ) + Γ = τ ,
+˙ν = I −1
+
+ −
+
+
+p
+q
+r
+
+ ×
+
+
+Ixx p
+Iyy q
+Izz r
+
+ − Ir
+
+
+p
+q
+r
+
+ ×
+
+
+0
+0
+1
+
+ ωΓ + τ
+
+ ,
+
+
+˙p
+˙q
+˙r
+
+ =
+
+
+(Iyy − Izz) q r/Ixx
+(Izz − Ixx) p r/Iyy
+(Ixx − Iyy) p q/Izz
+
+ − Ir
+
+
+q/Ixx
+− p/Iyy
+0
+
+ ωΓ +
+
+
+τφ/Ixx
+τθ/Iyy
+τψ/Izz
+
+ ,
+(11)
+in which ωΓ = ω1 − ω2 + ω3 − ω4. The angular accelerations in the inertial frame are
+then attracted from the body frame accelerations with the trans formation matrix
+W −1
+η and its time derivative
+¨η = d
+dt
+(
+W −1
+η ν
+)
+= d
+dt
+(
+W −1
+η
+)
+ν + W −1
+η ˙ν
+=
+
+
+0 ˙φCφTθ + ˙θSφ/C 2
+θ − ˙φSφCθ + ˙θCφ/C 2
+θ
+0 − ˙φSφ − ˙φCφ
+0 ˙φCφ/Cθ + ˙φSφTθ/Cθ − ˙φSφ/Cθ + ˙θCφTθ/Cθ
+
+ ν + W −1
+η ˙ν.
+(12)
+
+===== PAGE 7 =====
+
+5
+2.2 Euler-Lagrange equations
+The Lagrangian L is the sum of the translational Etrans and rotational Erot energies
+minus potential energy Epot
+L (q, ˙q) = Etrans + Erot − Epot
+= ( m/2) ˙ξT ˙ξ + (1 /2) νT I ν − mgz.
+(13)
+As shown in [10] the Euler-Lagrange equations with external force s and torques are
+[ f
+τ
+]
+= d
+dt
+( ∂L
+∂ ˙q
+)
+− ∂L
+∂q . (14)
+The linear and angular components do not depend on each other thu s they can be
+studied separately. The linear external force is the total thrust of the rotors. The
+linear Euler-Lagrange equations are
+f = R TB = m ¨ξ + mg
+
+
+0
+0
+1
+
+ , (15)
+which is equivalent with Equation (10).
+The Jacobian matrix J (η) from ν to ˙η is
+J (η) = J = W T
+η I Wη,
+=
+
+
+
+Ixx 0 − IxxSθ
+0 IyyC 2
+φ + Izz S2
+φ (Iyy − Izz) CφSφCθ
+− IxxSθ (Iyy − Izz ) CφSφCθ IxxS2
+θ + IyyS2
+φC 2
+θ + Izz C 2
+φC 2
+θ
+
+
+ .
+(16)
+Thus, the rotational energy Erot can be expressed in the inertial frame as
+Erot = (1/2) νT I ν = (1/2) ¨ηT J ¨η. (17)
+The external angular force is the torques of the rotors. The ang ular Euler-Lagrange
+equations are
+τ = τB = J ¨η + d
+dt (J ) ˙η − 1
+2
+∂
+∂η
+(
+˙ηT J ˙η
+)
+= J ¨η + C (η, ˙η) ˙η. (18)
+,
+in which the matrix C (η, ˙η) is the Coriolis term, containing the gyroscopic and
+centripetal terms.
+
+===== PAGE 8 =====
+
+6
+The matrix C (η, ˙η) has the form, as shown in [9],
+C (η, ˙η) =
+
+
+C11 C12 C13
+C21 C22 C23
+C31 C32 C33
+
+ ,
+C11 = 0
+C12 = ( Iyy − Izz )( ˙θCφSφ + ˙ψS 2
+φCθ) + (Izz − Iyy) ˙ψC 2
+φCθ − Ixx ˙ψCθ
+C13 = ( Izz − Iyy) ˙ψCφSφC 2
+θ
+C21 = ( Izz − Iyy)( ˙θCφSφ + ˙ψSφCθ) + (Iyy − Izz ) ˙ψC 2
+φCθ + Ixx ˙ψCθ
+C22 = ( Izz − Iyy) ˙φCφSφ
+C23 = − Ixx ˙ψSθCθ + Iyy ˙ψS 2
+φSθCθ + Izz ˙ψC 2
+φSθCθ
+C31 = ( Iyy − Izz ) ˙ψC 2
+θ SφCφ − Ixx ˙θCθ
+C32 = ( Izz − Iyy)( ˙θCφSφSθ + ˙φS2
+φCθ) + (Iyy − Izz ) ˙φC2
+φCθ
++Ixx ˙ψSθCθ − Iyy ˙ψS 2
+φSθCθ − Izz ˙ψC 2
+φSθCθ
+C33 = ( Iyy − Izz ) ˙φCφSφC 2
+θ − Iyy ˙θS 2
+φCθSθ − Izz ˙θC 2
+φCθSθ + Ixx ˙θCθSθ.
+(19)
+Equation (18) leads to the diﬀerential equations for the angular ac celerations which
+are equivalent with Equations (11) and (12)
+¨η = J −1 (τB − C (η, ˙η) ˙η) . (20)
+2.3 Aerodynamical eﬀects
+The preceding model is a simpliﬁcation of complex dynamic interactions . To en-
+force more realistical behaviour of the quadcopter, drag force g enerated by the air
+resistance is included. This is devised to Equations (10) and (15) with the diagonal
+coeﬃcient matrix associating the linear velocities to the force slowing the movement,
+as in [15],
+
+
+¨x
+¨y
+¨z
+
+ = − g
+
+
+0
+0
+1
+
+ + T
+m
+
+
+CψSθCφ + SψSφ
+SψSθCφ − CψSφ
+CθCφ
+
+ − 1
+m
+
+
+Ax 0 0
+0 Ay 0
+0 0 Az
+
+
+
+
+˙x
+˙y
+˙z
+
+ , (21)
+in which Ax, Ay and Az are the drag force coeﬃcients for velocities in the corre-
+sponding directions of the inertial frame.
+Several other aerodynamical eﬀects could be included in the model. For example,
+dependence of thrust on angle of attack, blade ﬂapping and airﬂow distruptions have
+been studied in [1] and [2]. The inﬂuence of aerodynamical eﬀects are complicated
+and the eﬀects are diﬃcult to model. Also some of the eﬀects have sig niﬁcant eﬀect
+only in high velocities. Thus, these eﬀects are excluded from the mod el and the
+presented simple model is used.
+
+===== PAGE 9 =====
+
+7
+3 Simulation
+The mathematical model of the quadcopter is implemented for simula tion in Matlab
+2010 with Matlab programming language. Parameter values from [3] a re used in the
+simulations and are presented in Table 1. The values of the drag forc e coeﬃcients
+Ax, Ay and Az are selected such as the quadcopter will slow down and stop when
+angles φ and θ are stabilised to zero values.
+Table 1: Parameter values for simulation
+Parameter Value Unit
+g 9.81 m/s2
+m 0.468 kg
+l 0.225 m
+k 2.980 · 10−6
+b 1.140 · 10−7
+IM 3.357 · 10−5 kg m 2
+Parameter Value Unit
+Ixx 4.856 · 10−3 kg m 2
+Iyy 4.856 · 10−3 kg m 2
+Izz 8.801 · 10−3 kg m 2
+Ax 0.25 kg/s
+Ay 0.25 kg/s
+Az 0.25 kg/s
+The mathematical model is tested by simulating a quadcopter with an example case
+as following. The quadcopter is initially in a stable state in which the value s of all
+positions and angles are zero, the body frame of the quadcopter is congruent with
+the inertial frame. The total thrust is equal to the hover thrust , the thrust equal to
+gravity. The simulation progresses at 0.0001 second intervals to to tal elapsed time
+of two seconds. The control inputs, the angular velocities of the f our rotors, are
+shown in Figure 2, the inertial positions x, y and z in Figure 3, and the angles φ, θ
+and ψ in Figure 4.
+For the ﬁrst 0.25 seconds the quadcopter ascended by increasing all of the rotor
+velocities from the hover thrust. Then, the ascend is stopped by d ecreasing the rotor
+velocities signiﬁcantly for the following 0.25 seconds. Consequently t he quadcopter
+ascended 0.1 meters in the ﬁrst 0.5 seconds. After the ascend the quadcopter is
+stable again.
+Next the quadcopter is put into a roll motion by increasing the velocit y of the
+fourth rotor and decreasing the velocity of the second rotor for 0.25 seconds. The
+acceleration of the roll motion is stopped by decreasing the velocity of the fourth
+and increasing the velocity of the second rotor for 0.25 seconds. T hus, after 0.5
+seconds in roll motion the roll angle φ had increased approx. 25 degrees. Because
+of the roll angle the quadcopter accelerated in the direction of the negative y-axis.
+Then, similar to the roll motion, a pitch motion is created by increasing the velocity
+of the third rotor and decreasing the velocity of the ﬁrst. The mot ion is stopped
+by decreasing the velocity of the third rotor and increasing the velo city of the ﬁrst
+rotor. Due to the pitch movement, the pitch angle θ had increased approximately
+
+===== PAGE 10 =====
+
+8
+22 degrees. The acceleration of the quadcopter in the direction of the positive x-axis
+is caused by the pitch angle.
+Finally, the quadcopter is turned in the direction of the yaw angle ψ by increasing
+the velocities of the ﬁrst and the third rotors and decreasing the v elocities of the
+second and the fourth rotors. The yaw motion is stopped by decre asing the velocities
+of the ﬁrst and the third rotors and increasing the velocities of the second and the
+fourth rotors. Consequently the yaw angle ψ increases approximately 10 degrees.
+During the whole simulation the total thrust of the rotors had rema ined close to the
+initial total thrust. Thus, the deviations of the roll and pitch angle s from the zero
+values decrease the value of the thrust in the direction of the z-axis. Consequently
+the quadcopter accelerates in the direction of the negative z-axis and is descending.
+0 0.2 0.4 0.6 0.8 1 1.2 1.4 1.6 1.8 2
+550
+575
+600
+625
+650
+675
+700
+Time t (s)
+Control input ωi (rad/s)
+ 
+ 
+ω1
+ω2
+ω3
+ω4
+Figure 2: Control inputs ωi
+0 0.2 0.4 0.6 0.8 1 1.2 1.4 1.6 1.8 2
+−2.5
+−2
+−1.5
+−1
+−0.5
+0
+0.5
+1
+1.5
+Time t (s)
+Position (m)
+ 
+ 
+Position x
+Position y
+Position z
+Figure 3: Positions x, y, and z
+
+===== PAGE 11 =====
+
+9
+0 0.2 0.4 0.6 0.8 1 1.2 1.4 1.6 1.8 2
+−5
+0
+5
+10
+15
+20
+25
+30
+Time t (s)
+Angle (deg)
+ 
+ 
+Angle φ
+Angle θ
+Angle ψ
+Figure 4: Angles φ, θ, and ψ
+
+===== PAGE 12 =====
+
+10
+4 Stabilisation of quadcopter
+To stabilise the quadcopter, a PID controller is utilised. Advantages of the PID
+controller are the simple structure and easy implementation of the c ontroller. The
+general form of the PID controller is
+e(t) = xd(t) − x(t),
+u(t) = KP e(t) + KI
+∫ t
+0
+e(τ ) d τ + KD
+d e(t)
+d t , [16] (22)
+in which u(t) is the control input, e(t) is the diﬀerence between the desired state
+xd(t) and the present state x(t), and KP , KI and KD are the parameters for the
+proportional, integral and derivative elements of the PID controlle r.
+In a quadcopter, there are six states, positions ξ and angles η, but only four control
+inputs, the angular velocities of the four rotors ωi. The interactions between the
+states and the total thrust T and the torques τ created by the rotors are visible from
+the quadcopter dynamics deﬁned by Equations (10), (11), and (1 2). The total thrust
+T aﬀects the acceleration in the direction of the z-axis and holds the quadcopter in
+the air. Torque τφ has an aﬀect on the acceleration of angle φ, torque τθ aﬀects the
+acceleration of angle θ, and torque τψ contributes in the acceleration of angle ψ.
+Hence, the PD controller for the quadcopter is chosen as, similarly a s in [4],
+T = ( g + Kz,D ( ˙zd − ˙z) + Kz,P (zd − z)) m
+CφCθ
+,
+τφ =
+(
+Kφ,D
+(
+˙φd − ˙φ
+)
++ Kφ,P (φd − φ)
+)
+Ixx,
+τθ =
+(
+Kθ,D
+(
+˙θd − ˙θ
+)
++ Kθ,P (θd − θ)
+)
+Iyy,
+τψ =
+(
+Kψ,D
+(
+˙ψd − ˙ψ
+)
++ Kψ,P (ψd − ψ)
+)
+Izz ,
+(23)
+in which also the gravity g, and mass m and moments of inertia I of the quadcopter
+are considered.
+The correct angular velocities of rotors ωi can be calculated from Equations (7) and
+(8) with values from Equation (23)
+ω2
+1 = T
+4k − τθ
+2kl − τψ
+4b
+ω2
+2 = T
+4k − τφ
+2kl + τψ
+4b
+ω2
+3 = T
+4k + τθ
+2kl − τψ
+4b
+ω2
+4 = T
+4k + τφ
+2kl + τψ
+4b
+(24)
+The performance of the PD controller is tested by simulating the sta bilisation of
+a quadcopter. The PD controller parameters are presented in Tab le 2. The initial
+condition of the quadcopter is for position ξ = [0 0 1] T in meters and for angles
+
+===== PAGE 13 =====
+
+11
+η = [10 10 10] T in degrees. The desired position for altitude is zd = 0. The purpose
+of the stabilisation is stable hovering, thus ηd = [0 0 0] T.
+Table 2: Parameters of the PD controller
+Parameter Value
+Kz,D 2.5
+Kφ,D 1.75
+Kθ,D 1.75
+Kψ,D 1.75
+Parameter Value
+Kz,P 1.5
+Kφ,P 6
+Kθ,P 6
+Kψ,P 6
+The control inputs ωi, the positions ξ and the angles η during the simulation are
+presented in Figures 5, 6, and 7. The altitude and the angles are sta bilised to zero
+value after 5 seconds. However, the positions x and y deviated from the zero values
+because of the non-zero values of the angles. Before the quadco pter is stabilised
+to hover, it has already moved over 1 meters in the direction of the p ositive x axis
+and 0,5 meters in the direction of the negative y axis. This is because the control
+method of the PD contoller does not consider the accelerations in th e directions of
+x and y. Thus, another control method should be constructed to give a c ontrol on
+all of positions and angles of the quadcopter.
+0 1 2 3 4 5 6
+550
+560
+570
+580
+590
+600
+610
+620
+630
+Time t (s)
+Control input ωi (rad/s)
+ 
+ 
+ω1
+ω2
+ω3
+ω4
+Figure 5: Control inputs ωi
+0 1 2 3 4 5 6
+−0.6
+−0.4
+−0.2
+0
+0.2
+0.4
+0.6
+0.8
+1
+1.2
+Time t (s)
+Position (m)
+ 
+ 
+Position x
+Position y
+Position z
+Figure 6: Positions x, y, and z
+
+===== PAGE 14 =====
+
+12
+0 1 2 3 4 5 6
+−2
+0
+2
+4
+6
+8
+10
+Time t (s)
+Angle (deg)
+ 
+ 
+Angle φ
+Angle θ
+Angle ψ
+Figure 7: Angles φ, θ, and ψ
+
+===== PAGE 15 =====
+
+13
+5 Trajectory control
+The purpose of trajectory control is to move the quadcopter fr om the original lo-
+cation to the desired location by controlling the rotor velocities of th e quadcopter.
+Finding optimal trajectory for a quadcopter is a diﬃcult task becau se of complex
+dynamics. However, a simple control method is able to control the q uadcopter
+adequately. Thus, a heuristic approach is studied and developed he re.
+The basis of the development of a control method is the study of th e interactions and
+dependances between states, state derivatives and control inp uts. These interactions
+and dependances are deﬁned by Equations (7), (8), (20) and (21 ) and presented in
+Figure 8.
+The given control inputs ωi deﬁne the total thrust T and the torques τφ, τθ and τψ.
+The torques aﬀect the angular accelerations depending on the cur rent angles and
+angular velocities. The angles η can be integrated from the angular velocities ˙η,
+which are integrated from the angular accelerations ¨η. The linear accelerations ¨ξ
+depend on the total thrust T , the angles η and the linear velocities ˙ξ. The linear
+position ξ is integrated from the linear accelerations ¨ξ through the linear velocities
+˙ξ.
+Hence, to ﬁnd proper control inputs ωi for given states ξ this line of thought has to
+be done in reverse.
+ω
+ *
+HHH j
+T
+τ
+-
+- ¨η ˙η η- -
+IK
+¨ξ ˙ξ ξ- -
+	
+@
+@
+@ I
+Figure 8: Interactions between states, state derivatives, and c ontrol inputs
+One method is to generate linear accelerations which accomplish the w anted trajec-
+tory according to positions x, y and z for each time t. From Equation (21), three
+equations are received
+TB =
+
+
+0
+0
+T
+
+ = RT
+
+ m
+
+ ¨ξ +
+
+
+0
+0
+g
+
+
+
+ +
+
+
+Ax 0 0
+0 Ay 0
+0 0 Az
+
+ ˙ξ
+
+ . (25)
+in which ¨ξ, ˙ξ, and ψ are desired trajectory values as well as angles φ and θ and total
+thrust T are unknown values to be solved.
+From this equation, the required angles φ and θ and the total thrust T for each time
+t can be calculated, as shown in [5],
+
+===== PAGE 16 =====
+
+14
+φ = arcsin
+(
+dx Sψ − dy Cψ
+d2
+x + d2
+y + (dz + g)2
+)
+,
+θ = arctan
+(
+dx Cψ + dy Sψ
+dz + g
+)
+,
+T = m (dx (SθCψCφ + SψSφ) + dy (SθSψCφ − CψSφ) +( dz + g ) CθCφ) ,
+(26)
+in which
+dx = ¨x + Ax ˙x/m,
+dy = ¨y + Ay ˙y/m,
+dz = ¨z + Az ˙z/m.
+(27)
+When the values of the angles φ and θ are known, the angular velocities and ac-
+celerations can be calculated from them with simple derivation. With th e angular
+velocities and accelerations, the torques τ can be solved from Equation (20). When
+the torques and thrust are known, the control inputs ωi can be calculated from
+Equation (24).
+5.1 Heuristic method for trajectory generation
+The generation of proper accelerations ¨ξ is diﬃcult because the composition of the
+third and fourth derivatives of the position, jerk and jounce, has to be reasonable.
+The inﬂuence of the jounce values is visible in the composition of the co ntrol inputs
+ωi. High jounce values will mean high control input values and thus the j ounces
+have to be considered closely when generating the accelerations.
+A heuristic method can be used to generate jounce values. The met hod utilises a
+symmetric structure in jouce function f (t) to control the derivatives. One inﬂuencial
+part of the function is deﬁned by three sine functions as following
+f (t) =
+
+
+
+
+
+a sin
+( 1
+b π t
+)
+, 0 ≤ t ≤ b,
+− a sin
+( 1
+b π t − π
+)
+, b ≤ t ≤ 3b,
+a sin
+( 1
+b π t − 3π
+)
+, 3b ≤ t ≤ 4b.
+(28)
+The structure of the function is visualised in Figure 9. The sine funct ions are used
+to give a smooth function. These three sine functions form a funct ion in which
+the ﬁrst half increases acceleration to certain value and then the s econd half of the
+function decreases it back to zero. This acceleration generates c onstant velocity.
+Mirror image of the function can be used to decelerate the velocity b ack to zero.
+The ﬁnal position depends on the parameters a and b of the sine functions, presented
+
+===== PAGE 17 =====
+
+15
+in Equation (28), and the time c between the accelerating part and the decelerating
+part, the mirror image, of the jounce.
+a
+a
+a
+b
+2b
+b
+a sin
+( 1
+b π t
+)
+− a sin
+( 1
+2b π t − π
+)
+a sin
+( 1
+b π t − 3π
+)
+Jounce (m/s 4)
+Time t (s)
+Figure 9: Heuristic method for the generation of jounce functions
+Unfortunately, the method does not give optimal trajectories. T hus, a dynamic
+optimisation model and a suitable algorithm would be needed to calculat e optimally
+the trajectory of the quadcopter. However, the method prese nted is easy to use to
+generate proper values of jounce which will achieve the wanted tra jectory.
+The functionality of the method is studied with an example simulation. J ounce of
+position x is created according to Equation (28) with parameters a = 1, b = 0 .5
+and c = 2. The position x and its derivatives derived from the planned jounce are
+presented in Figure 10. The jounce could also be generated simultan eously for y and
+z. However, in this example, only position x is considered because the relationship
+between the jounce of position x and the control inputs ω1 and ω3, controlling the
+angle θ, is more visible.
+
+===== PAGE 18 =====
+
+16
+0 1 2 3 4 5 6 7
+−1
+−0.8
+−0.6
+−0.4
+−0.2
+0
+0.2
+0.4
+0.6
+0.8
+1
+Time t (s)
+Jounce (m/s 4)
+(a) Jounce
+0 1 2 3 4 5 6 7
+−0.4
+−0.3
+−0.2
+−0.1
+0
+0.1
+0.2
+0.3
+0.4
+Time t (s)
+Jerk (m/s 3)
+(b) Jerk
+0 1 2 3 4 5 6 7
+−0.2
+−0.15
+−0.1
+−0.05
+0
+0.05
+0.1
+0.15
+0.2
+Time t (s)
+Acceleration (m/s 2)
+(c) Acceleration
+0 1 2 3 4 5 6 7
+−0.02
+0
+0.02
+0.04
+0.06
+0.08
+0.1
+0.12
+0.14
+0.16
+0.18
+Time t (s)
+Velocity (m/s)
+(d) Velocity
+0 1 2 3 4 5 6 7
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+Time t (s)
+Position (m)
+(e) Position
+Figure 10: Planned position x and its derivatives with given jounce
+The simulation of the example case is performed with previously given a ccelerations
+and velocities of position x. The planned value of angle ψ is zero for each time t.
+First, the required angles φ and θ and thrust T are solved from Equation (26) for
+each time t. The angular velocities and accelerations are calculated from the so lved
+angles with derivation. Then, the torques are solved using the angu lar velocities
+and accelerations. Finally, the control inputs are solved. Then, th e simulation is
+performed with given control inputs.
+The calculated control inputs are presented in Figure 11. The simula ted positions
+ξ are presented in Figure 12 and the simulated angles η in Figure 13. According
+to Figure 12, the simulated position x is the same as the planned position x in
+Figure 10(e) and the values of the positions y and z stay as zeroes. The angle θ
+increases during the acceleration and then stabilises to a constant value to gener-
+ate the constant acceleration required to compensate the drag f orce caused by the
+planned constant velocity. Finally, the angle is changed to the oppos ite direction to
+decelerate the quadcopter to a halt.
+The shape of the calculated control inputs ω1 and ω3 in Figure 11 are similar to
+planned jounce in Figure 10(a). The shape of the simulated angle θ follows the
+shape of the planned acceleration ¨ x. The shapes of the control inputs and the
+angles diﬀer from the planned values of the jounce and the accelera tion because the
+drag force, caused by the velocity, has to be compensated.
+
+===== PAGE 19 =====
+
+17
+0 1 2 3 4 5 6 7
+620.3
+620.4
+620.5
+620.6
+620.7
+620.8
+620.9
+621
+Time t (s)
+Control input ωi (rad/s)
+ 
+ 
+ω1
+ω2
+ω3
+ω4
+Figure 11: Control inputs ωi
+0 1 2 3 4 5 6
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+Time t (s)
+Position (m)
+ 
+ 
+Position x
+Position y
+Position z
+Figure 12: Positions x, y, and z
+0 1 2 3 4 5 6 7
+−1
+−0.75
+−0.5
+−0.25
+0
+0.25
+0.5
+0.75
+1
+1.25
+1.5
+Time t (s)
+Angle (deg)
+ 
+ 
+Angle φ
+Angle θ
+Angle ψ
+Figure 13: Angles φ, θ, and ψ
+The method can also be used even if there are unmodeled linear force s, wind for
+example, which aﬀect the linear accelerations and consequently the position of the
+quadcopter. If the trajectory is calculated in shorter distances , it is possible to
+correct the trajectory with new calculation from the current, bu t inaccurate, location
+to the next checkpoint. Example of this method is presented in Figur e 14. The
+arrows with dash lines indicate the planned trajectory in the x, y-plane and the
+solid arrows indicate the realised trajectory. The black squares ma rk the start and
+the ﬁnish positions and the white squares mark the checkpoints for the trajectory.
+
+===== PAGE 20 =====
+
+18
+The control inputs are calculated from the current location of the quadcopter to the
+next checkpoint but because of random and unmodelled forces the realised position,
+marked with X, diﬀers from the planned. If the quadcopter is close e nough to the
+target checkpoint, the target checkpoint is changed to the next one and new control
+inputs are calculated. After repeating this and going through all of the checkpoints,
+the quadcopter reaches the ﬁnal destination.
+Figure 14: Example of checkpoint ﬂight pattern with external distu rbances
+The biggest weakness in the proposed method is that it works as sho wn only if the
+quadcopter starts from a stable attitude, the angles φ and θ and their derivatives
+are zeros, and there are no external forces inﬂuencing the attit ude during the ﬂight.
+Small deviations in the angles can result into a huge deviation in the tra jectory. One
+way to solve this problem is to stabilise the quadcopter at each check point with a
+PD controller proposed earlier or by using the heuristic method to an gles. However,
+if the angular disturbances are continuous, the beneﬁt from temp orary stabilisation
+is only momentary.
+5.2 Integrated PD controller
+Another method to take into account the possible deviations in the a ngles, is to
+integrate a PD controller into the heuristic method. This is a simpliﬁed v ersion of
+the proposed control method in [5]. The required values dx, dy, and dz in Equation
+(26) are given by the PD controller considering the deviations betwe en the current
+and desired values (subscript d) of the positions ξ, velocities ˙ξ, and accelerations ¨ξ.
+dx = Kx,P (xd − x) + Kx,D ( ˙xd − ˙x) + Kx,DD (¨xd − ¨x) ,
+dy = Ky,P (yd − y) + Ky,D ( ˙yd − ˙y) + Ky,DD (¨yd − ¨y) ,
+dz = Kz,P (zd − z) + Kz,D ( ˙zd − ˙z) + Kz,DD (¨zd − ¨z) .
+(29)
+Then, the commanded angles φc and θc and thrust T are given by Equation (26).
+The torques τ are controlled by the PD controller in Equation (30), same as in
+
+===== PAGE 21 =====
+
+19
+Equation (23). The control inputs can be solved with the calculated thrust and
+torques by using Equation (24)
+τφ =
+(
+Kφ,P (φc − φ) + Kφ,D
+(
+˙φc − ˙φ
+))
+Ixx,
+τθ =
+(
+Kθ,P (θc − θ) + Kθ,D
+(
+˙θc − ˙θ
+))
+Iyy,
+τψ =
+(
+Kψ,P (ψd − ψ) + Kψ,D
+(
+˙ψd − ˙ψ
+))
+Izz .
+(30)
+The performance of the PD controller is demonstrated with an exam ple case in
+which for all positions x, y and z and their derivatives the values are same as in
+Figure 10. The simulation is performed with the PD parameters prese nted in Table
+3.
+Table 3: Parameters of the PD controller
+Variable Parameter value
+i Ki,P Ki,D Ki,DD
+x 1.85 0.75 1.00
+y 8.55 0.75 1.00
+z 1.85 0.75 1.00
+φ 3.00 0.75 -
+θ 3.00 0.75 -
+ψ 3.00 0.75 -
+The results of the simulation are presented Figures 15 - 17. The simu lated control
+inputs are presented in Figure 15, the simulated positions in Figure 16 and the
+simulated angles in Figure 17. The position of the quadcopter is close t o the planned
+position after 6 seconds but the position keeps ﬂuctuating close to the planned values
+for several seconds. The angles variate greatly during the simulat ion to achieve the
+wanted positions, velocities, and accelerations. The values of the c ontrol inputs
+oscillated during the acceleration but then their behaviour became m ore stable.
+0 2 4 6 8 10 12 14
+618
+619
+620
+621
+622
+623
+624
+625
+626
+Time t (s)
+Control input ωi (rad/s)
+ 
+ 
+ω1
+ω2
+ω3
+ω4
+Figure 15: Control inputs ωi
+
+===== PAGE 22 =====
+
+20
+0 2 4 6 8 10 12 14
+−0.1
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+Time t (s)
+Position (m)
+ 
+ 
+Position x
+Position y
+Position z
+Figure 16: Positions x, y, and z
+0 2 4 6 8 10 12 14
+−1.5
+−1.25
+−1
+−0.75
+−0.5
+−0.25
+0
+0.25
+0.5
+0.75
+1
+1.25
+1.5
+Time t (s)
+Angle (deg)
+ 
+ 
+Angle φ
+Angle θ
+Angle ψ
+Figure 17: Angles φ, θ, and ψ
+The proposed integrated PD controller performed well in the examp le case. However,
+the performance of the controller is highly depended on the parame ter values. If the
+parameter values are small, the controller will not respond quickly en ough to follow
+the planned trajectory. If the parameter values are substantia l, the quadcopter can
+not perform the required drastic changes in the angular velocities o f the rotor and
+the control inputs, calculated from Equation (24), can be infeasib le with certain
+torques. Thus, the use of equations considering the torques and the control inputs
+requires a method to calculate the best feasible torques, and from them the best
+control inputs. Another possible method would be to variate the PD parameters
+according to the current positions and angles and their derivatives but it is extremely
+diﬃcult.
+
+===== PAGE 23 =====
+
+21
+6 Conclusion
+This paper studied mathematical modelling and control of a quadcop ter. The math-
+ematical model of quadcopter dynamics was presented and the diﬀ erential equations
+were derived from the Newton-Euler and the Euler-Lagrange equa tions. The model
+was veriﬁed by simulating the ﬂight of a quadcopter with Matlab. Stab ilisation of
+attitude of the quadcopter was done by utilising a PD controller. A he uristic method
+was developed to control the trajectory of the quadcopter. Th e PD contoller was
+integrated into the heuristic method for better response to distu rbances in the ﬂight
+conditions of the quadcopter.
+The simulation proved the presented mathematical model to be rea listic in modelling
+the position and attitude of the quadcopter. The simulation results also showed
+that the PD controller was eﬃcient in stabilising the quadcopter to th e desired
+altitude and attitude. However, the PD controller did not considere d positions x
+and y. Thus, the values of x and y variated from their original values during the
+stabilisation process. This was a result of the deviation of the roll an d pitch angles
+from zero values.
+According to the simulation results, the proposed heuristic method produced good
+ﬂight trajectories. The heuristic method required only three para meters to generate
+the values for the jounce of the position. The position and its other derivatives were
+calculated from the jounce values. The total thrust and the pitch and roll angles to
+achieve given accelerations were solved from the linear diﬀerential e quations. Then,
+the torques were determined by the angular accelerations and ang ular velocities
+calculated from the angles. Finally, the required control inputs wer e solved from the
+total thrust and the torques. The simulation results indicated tha t the quadcopter
+could be controlled accurately with the control inputs given by the m ethod.
+The proposed heuristic method does not consider unmodelled distur bances, such
+as wind, and thus the PD controller was integrated into the control method. The
+integrated PD controller operated well in the example simulation. The quadcopter
+followed the given trajectory and began to stabilise after reaching the ﬁnal desti-
+nation. However, the PD controller can perform poorly if the param eter values are
+not properly selected and are too small or high.
+The presented mathematical model only consists of the basic stru ctures of the quad-
+copter dynamics. Several aerodynamical eﬀects were excluded w hich can lead to
+unrealiable behaviour. Also the electric motors spinning the fours ro tors were not
+modelled. The behaviour of a motor is easily included in the model but wo uld re-
+quire estimation of the parameter values of the motor. The position and attitude
+information was assumed to be accurate in the model and the simulat ions. However,
+the measuring devices in real life are not perfectly accurate as ran dom variations
+and errors occur. Hence, the eﬀects of imprecise information to t he ﬂight of the
+quadcopter should be studied as well. Also methods to enhance the a ccuracy of the
+measurements should be researched and implemented to improve all aspects required
+
+===== PAGE 24 =====
+
+22
+for robust quadcopter manoeuvres.
+The presented model and control methods were tested only with s imulations. Real
+experimental prototype of a quadcopter should be constructed to achieve more real-
+istic and reliable results. Even though the construction of a real qu adcopter and the
+estimation of all the model parameters are laborious tasks, a real quadcopter would
+bring signiﬁcant beneﬁts to the research. With a real propotype, the theoretical
+framework and the simulation results could be compared to real-life m easurements.
+This paper did not include these higlighted matters in the study but pr esented
+the basics of quadcopter modelling and control. This paper can thus be used as a
+stepping-stone for future research in more complex modelling of th e quadcopter.
+
+===== PAGE 25 =====
+
+23
+References
+[1] G. M. Hoﬀmann, H. Huang, S. L. Waslander, and C. J. Tomlin, “Qua drotor
+helicopter ﬂight dynamics and control: Theory and experiment,” Proceedings
+of the AIAA Guidance, Navigation and Control Conference and Exhibit, Aug.
+2007.
+[2] H. Huang, G. M. Hoﬀmann, S. L. Waslander, and C. J. Tomlin, “Aer odynamics
+and control of autonomous quadrotor helicopters in aggressive m aneuvering,”
+IEEE International Conference on Robotics and Automation , pp. 3277–3282,
+May 2009.
+[3] A. Tayebi and S. McGilvray, “Attitude stabilization of a four-rot or aerial
+robot,” 43rd IEEE Conference on Decision and Control , vol. 2, pp. 1216–1221,
+2004.
+[4] ˙I. C. Dikmen, A. Arısoy, and H. Temelta¸ s, “Attitude control of a quadrotor,” 4th
+International Conference on Recent Advances in Space Techn ologies, pp. 722–
+727, 2009.
+[5] Z. Zuo, “Trajectory tracking control design with command-ﬁlt ered compensa-
+tion for a quadrotor,” IET Control Theory Appl. , vol. 4, no. 11, pp. 2343–2355,
+2010.
+[6] S. Bouabdallah, A. Noth, and R. Siegwart, “PID vs LQ control te chniques
+applied to an indoor micro quadrotor,” IEEE/RSJ International Conference
+on Intelligent Robots and Systems , vol. 3, pp. 2451–2456, 2004.
+[7] T. Madani and A. Benallegue, “Backstepping control for a quad rotor heli-
+copter,” IEEE/RSJ International Conference on Intelligent Robots a nd Sys-
+tems, pp. 3255–3260, 2006.
+[8] K. M. Zemalache, L. Beji, and H. Marref, “Control of an under- actuated system:
+Application to a four rotors rotorcraft,” IEEE International Conference on
+Robotic and Biomimetics , pp. 404–409, 2005.
+[9] G. V. Raﬀo, M. G. Ortega, and F. R. Rubio, “An integral predictiv e/nonlinear
+H∞ control structure for a quadrotor helicopter,” Automatica, vol. 46, no. 1,
+pp. 29–39, 2010.
+[10] P. Castillo, R. Lozano, and A. Dzul, “Stabilisation of a mini rotorc raft with
+four rotors,” IEEE Control Systems Magazine , pp. 45–55, Dec. 2005.
+[11] J. Escare˜ no, C. Salazar-Cruz, and R. Lozano, “Embedded control of a four-rotor
+UA V,”American Control Conference, vol. 4, no. 11, pp. 3936–3941, 2006.
+[12] P. Martin and E. Sala¨ un, “The true role of acceleromter feedb ack in quadro-
+tor control,” IEEE International Conference on Robotics and Automation ,
+pp. 1623–1629, May 2010.
+
+===== PAGE 26 =====
+
+24
+[13] R. He, S. Prentice, and N. Roy, “Planning in information space fo r a quadrotor
+helicopter in a GPS-denied environment,” IEEE International Conference on
+Robotics and Automation , pp. 1814–1820, 2008.
+[14] T. S. Alderete, “Simulator aero model implementation.” NASA Ame s Research
+Center, Moﬀett Field, California, http://www.aviationsystemsdivision.
+arc.nasa.gov/publications/hitl/rtsim/Toms.pdf.
+[15] H. Bouadi and M. Tadjine, “Nonlinear observer design and sliding mode control
+of four rotors helicopter,” Proceedings of World Academy of Science, Engineer-
+ing and Technology , vol. 25, pp. 225–230, 2007.
+[16] K. J. ˚
+Astr¨ om and T. H¨ agglund,Advanced PID Control. ISA - Instrumentation,
+Systems and Automation Society, 2006.

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <p:cSld>
+    <p:spTree>
+      <p:nvGrpSpPr>
+        <p:cNvPr id="1" name=""/>
+        <p:cNvGrpSpPr/>
+        <p:nvPr/>
+      </p:nvGrpSpPr>
+      <p:grpSpPr/>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="2" name="Title 1"/>
+          <p:cNvSpPr>
+            <a:spLocks noGrp="1"/>
+          </p:cNvSpPr>
+          <p:nvPr>
+            <p:ph type="title"/>
+          </p:nvPr>
+        </p:nvSpPr>
+        <p:spPr/>
+        <p:txBody>
+          <a:bodyPr/>
+          <a:lstStyle/>
+          <a:p>
+            <a:r>
+              <a:t>FSM Architecture: Design Progression A → D</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="3" name="Content Placeholder 2"/>
+          <p:cNvSpPr>
+            <a:spLocks noGrp="1"/>
+          </p:cNvSpPr>
+          <p:nvPr>
+            <p:ph idx="1"/>
+          </p:nvPr>
+        </p:nvSpPr>
+        <p:spPr/>
+        <p:txBody>
+          <a:bodyPr/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="2000" b="1"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" b="1"/>
+              <a:t>A: Single fixed PD gains (analytical baseline, textbook starting point)</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="2000" b="1"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" b="1"/>
+              <a:t>B: Aggressively tuned single gain set (faster, fails Mode B)</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="2000" b="1"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" b="1"/>
+              <a:t>C: FSM per-state PD — right gains for each mission phase</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="2200" b="1"/>
+            </a:pPr>
+            <a:r>
+              <a:rPr lang="en-US" b="1"/>
+              <a:t>D (Final): FSM + PID integral + inner scheduling + Y-axis FSM</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1900"/>
+            </a:pPr>
+            <a:r>
+              <a:t>X FSM states: APPROACH_FAST → APPROACH_SLOW → TRANSITION → HOLD → ABORT</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1900"/>
+            </a:pPr>
+            <a:r>
+              <a:t>Y FSM states: Y_ALIGN (ki_y=0.55) ↔ Y_HOLD (ki_y=0.20)</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr>
+              <a:defRPr sz="1900"/>
+            </a:pPr>
+            <a:r>
+              <a:t>Coupling rule: X cannot enter HOLD until Y is in Y_HOLD (lateral alignment first)</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+    </p:spTree>
+  </p:cSld>
+  <p:clrMapOvr>
+    <a:masterClrMapping/>
+  </p:clrMapOvr>
+</p:sld>

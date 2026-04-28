@@ -1,0 +1,149 @@
+{
+  "params": {
+    "m": 2.0,
+    "g": 9.81,
+    "I": 0.125,
+    "L": 0.5,
+    "fruit_radius": 0.04,
+    "kp_theta": 12.5,
+    "kd_theta": 3.125,
+    "kp_x": 0.8,
+    "kd_x": 0.9,
+    "tau_max": 3.47,
+    "theta_ref_max": 0.25,
+    "x_ref_nominal": 1.0,
+    "x_ref_saturation": 1.2
+  },
+  "transfer_function_build": {
+    "stages": [
+      "physical plants: G_theta, G_x/theta",
+      "controllers: C_theta, C_x",
+      "loops: L_inner, T_theta, G_outer, L_outer",
+      "mission transfer: T_tip"
+    ]
+  },
+  "stability": {
+    "inner_closed_loop_stable": true,
+    "outer_closed_loop_stable": true,
+    "tip_closed_loop_stable": true,
+    "inner_poles": [
+      [
+        -20.0,
+        0.0
+      ],
+      [
+        -5.0,
+        0.0
+      ]
+    ],
+    "outer_poles": [
+      [
+        -10.265752198136974,
+        10.959659000764542
+      ],
+      [
+        -10.265752198136974,
+        -10.959659000764542
+      ],
+      [
+        -3.463716784536167,
+        0.0
+      ],
+      [
+        -1.0047788191898759,
+        0.0
+      ]
+    ],
+    "tip_poles": [
+      [
+        -10.265752125832053,
+        10.959658472152018
+      ],
+      [
+        -10.265752125832053,
+        -10.959658472152018
+      ],
+      [
+        -3.463716588985575,
+        0.0
+      ],
+      [
+        -1.004778863544259,
+        0.0
+      ]
+    ],
+    "inner_gain_stability_interval": {
+      "stable_exists": true,
+      "k_min": 0.01,
+      "k_max": 100.0
+    },
+    "outer_gain_stability_interval": {
+      "stable_exists": true,
+      "k_min": 0.01,
+      "k_max": 100.0
+    },
+    "inner_routh_first_column": [
+      0.125,
+      3.125,
+      12.5
+    ],
+    "outer_routh_first_column": [
+      1.0,
+      25.0,
+      277.56100000000004,
+      1008.4128357370091,
+      784.8
+    ]
+  },
+  "time_domain_second_order_metrics": {
+    "final": 0.9999889431924059,
+    "steady_state_error": 1.1056807594056473e-05,
+    "peak": 0.9999889431924059,
+    "overshoot_percent": 0.0,
+    "rise_time_10_90_s": 2.29,
+    "peak_time_s": 12.0,
+    "settling_time_2pct_s": 4.38
+  },
+  "second_order_model_view": {
+    "damping_ratio_zeta": 1.2,
+    "natural_frequency_wn_rad_s": 1.004778863544259,
+    "damping_class": "overdamped",
+    "dominant_poles": [
+      [
+        -1.004778863544259,
+        0.0
+      ],
+      [
+        -3.463716588985575,
+        0.0
+      ]
+    ]
+  },
+  "frequency_domain": {
+    "inner": {
+      "gain_margin": "Infinity",
+      "phase_margin_deg": 81.01933292985348,
+      "wc_phase": 25.310276938630427,
+      "wg_gain": "Infinity"
+    },
+    "outer": {
+      "gain_margin": "Infinity",
+      "phase_margin_deg": 63.960039356526806,
+      "wc_phase": 9.600480038992124,
+      "wg_gain": "Infinity"
+    },
+    "tip_closed_loop_bandwidth_rad_s": 2.577541122425862
+  },
+  "disturbance": {
+    "final_tip_errors": {
+      "wind": -0.0001325648646917088,
+      "torque": 4.119893950438325e-07,
+      "saturation_noise": -0.00018636153028417368
+    },
+    "peak_abs_tip_errors_after_2s": {
+      "wind": 0.196969428899336,
+      "torque": 0.196969428899336,
+      "saturation_noise": 0.14748182744207683
+    }
+  }
+}

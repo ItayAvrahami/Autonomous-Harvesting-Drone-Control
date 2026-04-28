@@ -1,0 +1,57 @@
+{
+  "APPROACH_FAST": {
+    "kp_x": 0.8,
+    "kd_x": 0.9,
+    "kp_y": 0.8,
+    "kd_y": 0.9,
+    "kp_theta": 8.0,
+    "kd_theta": 2.5,
+    "kp_phi": 8.0,
+    "kd_phi": 2.5,
+    "ki_x": 0.0
+  },
+  "APPROACH_SLOW": {
+    "kp_x": 0.4,
+    "kd_x": 0.6,
+    "kp_y": 0.4,
+    "kd_y": 0.6,
+    "kp_theta": 8.0,
+    "kd_theta": 2.5,
+    "kp_phi": 8.0,
+    "kd_phi": 2.5,
+    "ki_x": 0.0
+  },
+  "TRANSITION_HOLD": {
+    "kp_x": 0.3,
+    "kd_x": 0.8,
+    "kp_y": 0.3,
+    "kd_y": 0.8,
+    "kp_theta": 8.0,
+    "kd_theta": 2.5,
+    "kp_phi": 8.0,
+    "kd_phi": 2.5,
+    "ki_x": 0.0
+  },
+  "HOLD_NEAR_FRUIT": {
+    "kp_x": 0.25,
+    "kd_x": 0.7,
+    "kp_y": 0.25,
+    "kd_y": 0.7,
+    "kp_theta": 8.0,
+    "kd_theta": 2.5,
+    "kp_phi": 8.0,
+    "kd_phi": 2.5,
+    "ki_x": 0.0
+  },
+  "ABORT_RETREAT": {
+    "kp_x": 0.6,
+    "kd_x": 0.8,
+    "kp_y": 0.6,
+    "kd_y": 0.8,
+    "kp_theta": 8.0,
+    "kd_theta": 2.5,
+    "kp_phi": 8.0,
+    "kd_phi": 2.5,
+    "ki_x": 0.0
+  }
+}
