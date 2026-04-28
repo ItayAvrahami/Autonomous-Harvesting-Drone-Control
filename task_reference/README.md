@@ -5,6 +5,26 @@
 
 ---
 
+## 📊 Selected Control Results
+
+These two figures give a quick visual summary of the classical-control design used in the project.
+
+### Annotated Bode Plot
+
+Quick frequency-domain view used to discuss crossover, bandwidth, and stability margin.
+
+![Annotated Bode Plot](../outputs/bode_annotated.png)
+
+### Annotated Root Locus
+
+Quick stability view used to discuss pole motion and why the selected gain region is safe.
+
+![Annotated Root Locus](../outputs/rl_annotated.png)
+
+> **Quick takeaway:** the final design combines strong nominal margins with an interpretable pole-placement story that is easy to defend in an interview.
+
+---
+
 ## 🟢 The Three Things You Actually Need to Read
 
 | # | File | What it is |
